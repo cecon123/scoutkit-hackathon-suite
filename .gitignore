@@ -1,0 +1,8 @@
+.cloakbrowser-profile/
+.playwright-cli/
+node_modules/
+dist/
+.env
+.env.*
+*.log
+scoutkit-submission-report.json

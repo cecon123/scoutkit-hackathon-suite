@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScoutKit - Student Hackathon Submission Suite</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#scout" aria-label="ScoutKit home">
+          <span class="brand-mark" aria-hidden="true">SK</span>
+          <span>ScoutKit</span>
+        </a>
+        <nav class="tabs" aria-label="Primary tools">
+          <button class="tab active" data-tab="scout" type="button">Scout</button>
+          <button class="tab" data-tab="agent" type="button">Agent Skill</button>
+          <button class="tab" data-tab="legal" type="button">Legal Check</button>
+          <button class="tab" data-tab="civic" type="button">Civic Planner</button>
+        </nav>
+        <div class="top-actions">
+          <span id="save-state" class="save-state">Saved locally</span>
+          <button id="copy-report" class="button secondary" type="button">Copy report</button>
+          <button id="download-json" class="button primary" type="button">Export JSON</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar" aria-label="Submission status">
+          <section>
+            <p class="eyebrow">Submission Targets</p>
+            <div id="target-list" class="target-list"></div>
+          </section>
+          <section class="tip">
+            <p class="tip-title">Pro tip</p>
+            <p>
+              Prioritize events that accept online demos, public repos, and student
+              projects without company, team, or blockchain deployment requirements.
+            </p>
+          </section>
+        </aside>
+
+        <section class="panel active" id="panel-scout" aria-labelledby="scout-title">
+          <div class="panel-heading">
+            <div>
+              <h1 id="scout-title">Opportunity Scout</h1>
+              <p>Rank active hackathons by beginner fit, deadline pressure, and artifact requirements.</p>
+            </div>
+            <div class="score-ring" aria-label="Current fit score">
+              <span id="fit-score">84</span>
+              <small>/100</small>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <section class="card">
+              <h2>Project Brief</h2>
+              <label for="project-name">Project name</label>
+              <input id="project-name" type="text" value="ScoutKit" />
+              <label for="project-summary">One sentence summary</label>
+              <textarea id="project-summary" rows="5">ScoutKit helps first-year students discover realistic hackathons, plan a focused MVP, and export complete submission briefs without getting lost in scattered rules.</textarea>
+              <label for="student-profile">Builder profile</label>
+              <textarea id="student-profile" rows="4">First-year information technology student. Comfortable with HTML, CSS, JavaScript, Python basics, GitHub, and simple AI/API workflows. Building solo with limited time.</textarea>
+            </section>
+
+            <section class="card">
+              <h2>Fit Controls</h2>
+              <div class="control-row">
+                <label for="max-effort">Maximum effort</label>
+                <select id="max-effort">
+                  <option value="low">Low - 1 day MVP</option>
+                  <option value="medium" selected>Medium - 2 to 5 days</option>
+                  <option value="high">High - 1 to 2 weeks</option>
+                </select>
+              </div>
+              <div class="checklist">
+                <label><input class="criterion" type="checkbox" value="online" checked /> Online or remote</label>
+                <label><input class="criterion" type="checkbox" value="student" checked /> Student friendly</label>
+                <label><input class="criterion" type="checkbox" value="repo" checked /> Public GitHub repo accepted</label>
+                <label><input class="criterion" type="checkbox" value="no-company" checked /> No company/legal entity needed</label>
+                <label><input class="criterion" type="checkbox" value="no-chain" checked /> No mandatory on-chain deployment</label>
+              </div>
+            </section>
+          </div>
+
+          <section class="card table-card">
+            <div class="section-heading">
+              <h2>Ranked Opportunities</h2>
+              <button id="refresh-rank" class="button secondary" type="button">Re-rank</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Event</th>
+                    <th>Fit</th>
+                    <th>Deadline</th>
+                    <th>Best submission angle</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="opportunity-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" id="panel-agent" aria-labelledby="agent-title">
+          <div class="panel-heading">
+            <div>
+              <h1 id="agent-title">Agent Skill Builder</h1>
+              <p>Generate a reusable skill spec for AI, student, and agent hackathons.</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <section class="card">
+              <h2>Skill Inputs</h2>
+              <label for="agent-task">Task the skill performs</label>
+              <textarea id="agent-task" rows="4">Score hackathon opportunities for a beginner builder and produce a submit-ready action plan.</textarea>
+              <label for="agent-sources">Sources the skill should inspect</label>
+              <textarea id="agent-sources" rows="4">Official rules, deadline, eligibility, prize structure, required artifacts, sponsor technology, and beginner support resources.</textarea>
+              <label for="agent-output">Expected output</label>
+              <textarea id="agent-output" rows="4">Ranked fit score, risk flags, MVP scope, submission checklist, and Markdown pitch.</textarea>
+            </section>
+            <section class="card output-card">
+              <h2>Generated Skill Spec</h2>
+              <pre id="agent-output-box"></pre>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-legal" aria-labelledby="legal-title">
+          <div class="panel-heading">
+            <div>
+              <h1 id="legal-title">Legal Check</h1>
+              <p>Turn plain-language hackathon rules into a risk checklist for student builders.</p>
+            </div>
+            <div class="risk-badge" id="risk-badge">Low risk</div>
+          </div>
+          <div class="grid two">
+            <section class="card">
+              <h2>Rule Text</h2>
+              <textarea id="rule-text" rows="10">Participants must submit original work, disclose external APIs, respect sponsor terms, avoid collecting sensitive personal data, and include a public repository or demo link.</textarea>
+              <button id="run-legal-check" class="button primary" type="button">Run check</button>
+            </section>
+            <section class="card">
+              <h2>Findings</h2>
+              <div id="legal-findings" class="findings"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-civic" aria-labelledby="civic-title">
+          <div class="panel-heading">
+            <div>
+              <h1 id="civic-title">Civic Planner</h1>
+              <p>Draft a small, evidence-first solution for infrastructure and student community challenges.</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <section class="card">
+              <h2>Challenge Setup</h2>
+              <label for="civic-track">Track</label>
+              <select id="civic-track">
+                <option>Traffic mitigation</option>
+                <option>Electricity efficiency</option>
+                <option>Pollution control</option>
+                <option>Campus information access</option>
+              </select>
+              <label for="civic-context">Local context</label>
+              <textarea id="civic-context" rows="5">Students lose time because event deadlines, bus delays, admin contacts, and campus notices are scattered across social posts, PDFs, and outdated pages.</textarea>
+              <label for="civic-constraints">Constraints</label>
+              <textarea id="civic-constraints" rows="4">No paid data source, no backend required for MVP, mobile-friendly, must explain assumptions clearly.</textarea>
+            </section>
+            <section class="card output-card">
+              <h2>Civic MVP Plan</h2>
+              <pre id="civic-output-box"></pre>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="target-template">
+      <button class="target" type="button">
+        <span class="target-name"></span>
+        <span class="target-meta"></span>
+      </button>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
